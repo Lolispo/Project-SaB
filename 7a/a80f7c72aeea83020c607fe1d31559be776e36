@@ -1,0 +1,27 @@
+.gitignore
+  s_309b9d2ce9190e::t_b7fb394157a06a 1-8
+webhost/meta.json
+  s_309b9d2ce9190e::t_821870b4cc7f2f 1-4
+SAB-Project/src/main/PictureCreateClass.java
+  s_309b9d2ce9190e::t_edae5d4736c655 25
+build-web.sh
+  s_309b9d2ce9190e::t_f0da79321d17bb 1-24
+webhost/index.html
+  s_309b9d2ce9190e::t_dbfd16fd770fc0 1-41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.9",
+  "base_commit_sha": "7aa80f7c72aeea83020c607fe1d31559be776e36",
+  "prompts": {},
+  "sessions": {
+    "s_309b9d2ce9190e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dbfcb161-77dc-4bab-9982-5b4bb2bc56d9",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Petter Andersson <12279747+Lolispo@users.noreply.github.com>"
+    }
+  }
+}
