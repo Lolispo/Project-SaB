@@ -22,7 +22,7 @@ public class PictureCreateClass extends JComponent{
 		//System.out.println(System.getProperty("user.dir"));
 
 		try {                
-			image = ImageIO.read(new File(URL)); //C:\\abcfolder\\textfile.txt
+			image = ImageIO.read(new File("/app/" + URL)); // CheerpJ: web assets are mounted under /app/
 		} catch(FileNotFoundException e){
 			JOptionPane.showMessageDialog(new JFrame(), "File not found");
 			e.printStackTrace();

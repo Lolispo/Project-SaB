@@ -1,0 +1,8 @@
+# Web (CheerpJ) build artifacts — regenerate with build-web.sh
+SAB-Project/out/
+webhost/SaB.jar
+webhost/*.png
+
+# tooling
+.omc/
+.DS_Store

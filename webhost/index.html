@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sticks and Boxes</title>
+    <style>
+      html, body { margin: 0; background: #0b0d10; color: #e6e9ee;
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+      #wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px; }
+      h1 { font-size: 1.15rem; font-weight: 650; margin: 4px 0; }
+      h1 span { color: #8a94a3; font-weight: 400; }
+      #status { color: #8a94a3; font-size: 0.9rem; }
+      a { color: #5b9dff; }
+    </style>
+    <script src="https://cjrtnc.leaningtech.com/3.0/cj3loader.js"></script>
+  </head>
+  <body>
+    <div id="wrap">
+      <h1>Sticks and Boxes <span>— a 2014 Java Swing game, running in-browser via CheerpJ</span></h1>
+      <div id="status">Loading the Java runtime… first load downloads the CheerpJ runtime (tens of MB), please wait.</div>
+    </div>
+    <script>
+      (async function () {
+        try {
+          await cheerpjInit();
+          const display = cheerpjCreateDisplay(1000, 800);
+          document.getElementById("wrap").appendChild(display);
+          document.getElementById("status").textContent =
+            "Starting… (assets load from this folder)";
+          // /app/ is this web root in CheerpJ's virtual filesystem; CWD is /app/,
+          // so the game's `new File("Foo.png")` resolves to the PNGs beside this page.
+          await cheerpjRunJar("/app/SaB.jar");
+          document.getElementById("status").style.display = "none";
+        } catch (e) {
+          document.getElementById("status").textContent = "Failed to start: " + e;
+        }
+      })();
+    </script>
+  </body>
+</html>
