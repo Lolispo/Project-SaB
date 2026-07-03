@@ -12,9 +12,16 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-# Find a JDK (Homebrew keg is not on PATH by default).
-JAVAC="$(command -v javac || echo /opt/homebrew/opt/openjdk/bin/javac)"
-JAR="$(command -v jar || echo /opt/homebrew/opt/openjdk/bin/jar)"
+# Find a real JDK. Avoid the macOS /usr/bin/javac stub (which errors when no JDK is
+# linked); prefer JAVA_HOME, then the Homebrew openjdk keg.
+JAVAC=""
+for c in "${JAVA_HOME:+$JAVA_HOME/bin/javac}" \
+         /opt/homebrew/opt/openjdk/bin/javac \
+         /usr/local/opt/openjdk/bin/javac; do
+  if [ -n "$c" ] && [ -x "$c" ]; then JAVAC="$c"; break; fi
+done
+[ -n "$JAVAC" ] || { echo "No JDK found. Install one: brew install openjdk" >&2; exit 1; }
+JAR="$(dirname "$JAVAC")/jar"
 
 SRC=SAB-Project
 rm -rf "$SRC/out"; mkdir -p "$SRC/out"

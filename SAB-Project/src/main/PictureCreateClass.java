@@ -22,7 +22,11 @@ public class PictureCreateClass extends JComponent{
 		//System.out.println(System.getProperty("user.dir"));
 
 		try {                
-			image = ImageIO.read(new File("/app/" + URL)); // CheerpJ: web assets are mounted under /app/
+			// Works both locally (desktop) and in-browser via CheerpJ, which mounts the
+			// web root at /app/. Try the plain path first, then fall back to /app/.
+			File imgFile = new File(URL);
+			if (!imgFile.exists()) imgFile = new File("/app/" + URL);
+			image = ImageIO.read(imgFile);
 		} catch(FileNotFoundException e){
 			JOptionPane.showMessageDialog(new JFrame(), "File not found");
 			e.printStackTrace();
