@@ -1,0 +1,21 @@
+SAB-Project/src/main/PictureCreateClass.java
+  s_309b9d2ce9190e::t_b900024a1a22ff 25-29
+build-web.sh
+  s_309b9d2ce9190e::t_6ccc7c2a8a3699 15-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.9",
+  "base_commit_sha": "097bdfc6d2a613788c6f73b46bf365b15ce34739",
+  "prompts": {},
+  "sessions": {
+    "s_309b9d2ce9190e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dbfcb161-77dc-4bab-9982-5b4bb2bc56d9",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Petter Andersson <12279747+Lolispo@users.noreply.github.com>"
+    }
+  }
+}
